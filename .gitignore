@@ -1,0 +1,14 @@
+# Local course submission contains the filled-in cover.
+/submission/
+.idea/
+.vscode/
+__pycache__/
+*.py[cod]
+.venv/
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.xdv
+*.fls
+*.fdb_latexmk
