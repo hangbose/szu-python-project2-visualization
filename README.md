@@ -13,6 +13,38 @@
 
 [三维决策平面](outputs/boundary_3d.png) · [三维概率网格](outputs/probability_3d.png)
 
+### 项目结构
+
+```text
+.
+├── main.py                 # Task 1–3 实验入口
+├── tasks.py                # 绘图函数和单帧回放
+├── read_model_states.py    # Task 4 训练回放入口
+├── test_report.py          # 报告数据与生成文件的自动测试
+├── requirements.txt        # Python 依赖清单
+├── data/
+│   ├── learning_states.npz  # 第 0 至 300 轮的权重和偏置
+│   └── learning_history.csv # 每轮训练与验证准确率
+├── outputs/                # Task 1–3 的六张图及 Task 4 的准确率曲线
+├── epoch_0.png             # 初始状态
+├── epoch_15.png            # 训练早期
+├── epoch_300.png           # 最后一轮
+├── learning_replay.gif     # 301 帧完整回放
+├── report/                 # LaTeX 源码 main.tex 和报告 main.pdf
+└── task-sources/           # 四项任务对应的课程讲义
+```
+
+### 代码如何配合
+
+Iris 的 150 条样本通过 scikit-learn 的 `load_iris()` 直接加载，无需另行下载。训练回放还会读取仓库中 [data 目录](data/) 下的两个文件。
+
+| 文件 | 主要功能 |
+| --- | --- |
+| [main.py](main.py) | 划分训练集与验证集，比较逻辑回归和随机森林。再用全部 100 朵非 setosa 样本拟合三维二分类模型，调用绘图函数保存六张图。 |
+| [tasks.py](tasks.py) | `plot_regions` 和 `plot_probabilities` 绘制二维分类区域与各品种概率。`plot_boundary_3d` 和 `plot_probability_3d` 绘制决策平面与概率网格。`draw_frame` 用指定轮次的参数还原分类区域。 |
+| [read_model_states.py](read_model_states.py) | 复用相同的分层划分和标准化方法，逐轮核对准确率，再调用 `draw_frame` 生成关键帧和动画。 |
+| [test_report.py](test_report.py) | 检查类别交界处的着色、验证集误判、三维探测点概率、回放中的预测变化，以及图片和动画文件。 |
+
 ### 复现实验
 
 在项目根目录执行以下命令。本次使用 Python 3.13。
